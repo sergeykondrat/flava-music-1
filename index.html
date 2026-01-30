@@ -1,0 +1,95 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Flava Music - Release Calendar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --font-main: 'Manrope', sans-serif;
+        --radius-main: 1rem; /* 16px */
+        --shadow-soft: 0 4px 20px -4px rgba(0, 0, 0, 0.08);
+        --shadow-hover: 0 10px 30px -8px rgba(0, 0, 0, 0.12);
+      }
+      body {
+        font-family: var(--font-main);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        letter-spacing: -0.01em;
+        overflow-x: hidden;
+      }
+      h1, h2, h3, h4 {
+        letter-spacing: -0.02em;
+      }
+      .custom-scrollbar::-webkit-scrollbar {
+        width: 6px;
+      }
+      .custom-scrollbar::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+      }
+      .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: #475569;
+      }
+
+      /* Logo Animations */
+      .logo-svg {
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), filter 0.3s ease;
+        display: block;
+      }
+      .logo-svg:hover {
+        transform: scale(1.05);
+        filter: drop-shadow(0 0 12px rgba(52, 122, 226, 0.25));
+      }
+      .logo-bg { fill: #347ae2; transition: fill 0.3s ease; }
+      .logo-bars { fill: #ffffff; }
+
+      .logo-animate-in {
+        animation: logoFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      }
+      @keyframes logoFadeIn {
+        from { opacity: 0; transform: scale(0.95) translateY(-5px); }
+        to { opacity: 1; transform: scale(1) translateY(0); }
+      }
+      
+      .animate-shake {
+        animation: shake 0.4s cubic-bezier(.36,.07,.19,.97) both;
+      }
+      @keyframes shake {
+        10%, 90% { transform: translate3d(-1px, 0, 0); }
+        20%, 80% { transform: translate3d(2px, 0, 0); }
+        30%, 50%, 70% { transform: translate3d(-4px, 0, 0); }
+        40%, 60% { transform: translate3d(4px, 0, 0); }
+      }
+
+      /* Global Unified Classes */
+      .rounded-unified { border-radius: var(--radius-main); }
+      .shadow-unified { box-shadow: var(--shadow-soft); }
+      .shadow-unified-hover:hover { box-shadow: var(--shadow-hover); }
+      
+      .btn-height { height: 44px; }
+      .input-height { height: 48px; }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.4",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.4/",
+    "react/": "https://esm.sh/react@^19.2.4/",
+    "react-router-dom": "https://esm.sh/react-router-dom@^7.13.0"
+  }
+}
+</script>
+</head>
+  <body class="bg-gray-50 text-gray-900 transition-colors duration-200">
+    <div id="root"></div>
+  </body>
+</html>
