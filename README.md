@@ -1,20 +1,54 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# MusicLink — Smart-link platform for music releases
 
-# Run and deploy your AI Studio app
+Full-stack MVP similar to Bandlink:
 
-This contains everything you need to run your app locally.
+- **Frontend:** Next.js + React + TailwindCSS
+- **Backend:** Node.js + Express API
+- **Database:** PostgreSQL
+- **Auth:** Email/password + OAuth (Google, Apple via NextAuth)
+- **Storage:** Cover uploads and platform logos
 
-View your app in AI Studio: https://ai.studio/apps/drive/1r1V87yqqJ-SVkX6sYPUt-m38MTCYKrQb
+## Included user roles
 
-## Run Locally
+1. Visitor
+2. Registered user
+3. Artist
+4. Admin
 
-**Prerequisites:**  Node.js
+## Features implemented
 
+- Public smart-link page (`/[slug]`) with:
+  - Cover, artist, verification badge, release title
+  - Like / comment / repost counters
+  - Platform buttons with logo and action text
+- Artist dashboard (`/artist`) with release form + analytics cards
+- User dashboard (`/user`) with saved releases and comments
+- Admin panel (`/admin`) for moderation and platform manager
+- Express API with release/auth/admin endpoints
+- SQL schema for users, artists, releases, links, likes, comments, clicks
+- OpenGraph metadata and mobile-first UI design
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Quick start
+
+```bash
+npm install
+cp .env.example .env
+npm run dev
+```
+
+- Frontend: `http://localhost:3000`
+- API: `http://localhost:4000`
+
+## Database setup
+
+```bash
+psql "$DATABASE_URL" -f db/schema.sql
+```
+
+## API examples
+
+- `POST /api/auth/register`
+- `POST /api/auth/login`
+- `GET /api/releases/:slug`
+- `POST /api/releases` (multipart for `cover_image`)
+- `GET /api/admin/overview`
